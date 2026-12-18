@@ -1,6 +1,6 @@
 package shapes
-import "math"
 
+import "math"
 
 type Shape interface {
 	Area() float64
@@ -30,4 +30,31 @@ func (c Circle) Area() float64 {
 
 func (c Circle) Perimeter() float64 {
 	return 2 * math.Pi * c.Radius
+}
+
+type Square struct {
+	Side float64
+}
+
+func (s Square) Area() float64 {
+	return s.Side * s.Side
+}
+
+func (s Square) Perimeter() float64 {
+	return 4 * s.Side
+}
+
+type Triangle struct {
+	SideA float64
+	SideB float64
+	SideC float64
+}
+
+func (t Triangle) Area() float64 {
+	s := (t.SideA + t.SideB + t.SideC) / 2
+	return math.Sqrt(s * (s - t.SideA) * (s - t.SideB) * (s - t.SideC))
+}
+
+func (t Triangle) Perimeter() float64 {
+	return t.SideA + t.SideB + t.SideC
 }
