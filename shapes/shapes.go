@@ -1,8 +1,8 @@
-package shapes  
+package shapes
 
 import (
-	"math"
 	"fmt"
+	"math"
 )
 
 type Shape interface {
