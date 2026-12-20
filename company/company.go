@@ -1,8 +1,6 @@
 package company
 
-import (
-	"fmt"
-)
+import "fmt"
 
 type Employee interface {
 	GetDetails() string
@@ -30,28 +28,35 @@ func (pte PartTimeEmployee) GetDetails() string {
 }
 
 type Company struct {
-	Employees map[uint64]Employee
+	employees map[uint64]Employee
 }
 
 func NewCompany() *Company {
-	return &Company{Employees: make(map[uint64]Employee)}
+	return &Company{employees: make(map[uint64]Employee)}
 }
 
-func (c *Company) AddEmployee(e Employee) error {
-	switch emp := e.(type) {
-	case FullTimeEmployee:
-		c.Employees[emp.ID] = emp
-	case PartTimeEmployee:
-		c.Employees[emp.ID] = emp
-	default:
-		return fmt.Errorf("unknown employee type")
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	if _, exists := c.employees[id]; exists {
+		return fmt.Errorf("employee with ID %d already exists", id)
 	}
+	c.employees[id] = e
 	return nil
 }
 
-func (c *Company) GetEmployeeDetails(id uint64) string {
-	if emp, exists := c.Employees[id]; exists {
-		return emp.GetDetails()
+func (c *Company) ListEmployees() {
+	if len(c.employees) == 0 {
+		fmt.Println("No employees.")
+		return
 	}
-	return "Employee not found"
-}	
+	for _, e := range c.employees {
+		fmt.Println(e.GetDetails())
+	}
+}
+
+func RunDemo() {
+	c := NewCompany()
+	fmt.Println(c.AddEmployee(1, FullTimeEmployee{ID: 1, Name: "Aida", MonthlySalary: 2000}))
+	fmt.Println(c.AddEmployee(2, PartTimeEmployee{ID: 2, Name: "Timur", HourlyRate: 10, HoursWorked: 80}))
+	fmt.Println(c.AddEmployee(1, FullTimeEmployee{ID: 1, Name: "Dup", MonthlySalary: 1}))
+	c.ListEmployees()
+}
